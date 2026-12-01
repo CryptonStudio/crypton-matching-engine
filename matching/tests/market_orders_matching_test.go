@@ -4,11 +4,10 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/golang/mock/gomock"
-	"github.com/stretchr/testify/require"
-
 	matching "github.com/cryptonstudio/crypton-matching-engine/matching"
 	mockmatching "github.com/cryptonstudio/crypton-matching-engine/matching/mocks"
+	"github.com/golang/mock/gomock"
+	"github.com/stretchr/testify/require"
 )
 
 func TestMarketOrdersMatching(t *testing.T) {
@@ -336,5 +335,4 @@ func TestMarketOrdersMatching(t *testing.T) {
 			"result is %s", ob.Order(1).RestQuantity().ToFloatString(),
 		)
 	})
-
 }

@@ -53,6 +53,7 @@ func TestWriteAfterStop(t *testing.T) {
 				matching.NewMaxUint(),
 			))
 		}
+		engine.WaitCompletion()
 		engine.EnableMatching()
 		engine.Start()
 		engine.Stop(false)

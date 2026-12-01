@@ -4,11 +4,10 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/golang/mock/gomock"
-	"github.com/stretchr/testify/require"
-
 	matching "github.com/cryptonstudio/crypton-matching-engine/matching"
 	mockmatching "github.com/cryptonstudio/crypton-matching-engine/matching/mocks"
+	"github.com/golang/mock/gomock"
+	"github.com/stretchr/testify/require"
 )
 
 func TestTimeInForce(t *testing.T) {

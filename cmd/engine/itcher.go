@@ -240,7 +240,7 @@ func (h *ITCH) OnUnknownMessage(msg itch.UnknownMessage) error {
 func (h *ITCH) PrintStatistics(elapsed time.Duration) {
 	fmt.Printf("ITCH PROCESSOR HANDLER:\n")
 	msgCountTotal := 0
-	for i := 0; i < 256; i++ {
+	for i := range 256 {
 		msgCount := h.messages[i]
 		msgCountTotal += msgCount
 		// if msgCount > 0 {

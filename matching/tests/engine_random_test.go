@@ -73,7 +73,7 @@ func TestAllocatorCollisions(t *testing.T) {
 		}
 	}
 
-	time.Sleep(time.Second * 1)
+	engine.WaitCompletion()
 
 	for _, id := range symIDS {
 		ob := engine.OrderBook(id)
@@ -140,7 +140,7 @@ func randomRange[T int | int64 | uint64 | uint32](down, up T) T {
 
 func generateOrderSequence(id uint64, n int, symbols []uint32) ([]sequenceItem, error) {
 	var result []sequenceItem
-	for j := 0; j < n; j += 1 {
+	for range n {
 		id++
 
 		symbolID := randomChoice(symbols)

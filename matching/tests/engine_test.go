@@ -3,11 +3,10 @@ package matching_test
 import (
 	"testing"
 
-	"github.com/golang/mock/gomock"
-	"github.com/stretchr/testify/require"
-
 	matching "github.com/cryptonstudio/crypton-matching-engine/matching"
 	mockmatching "github.com/cryptonstudio/crypton-matching-engine/matching/mocks"
+	"github.com/golang/mock/gomock"
+	"github.com/stretchr/testify/require"
 )
 
 //nolint:maintidx
@@ -554,10 +553,9 @@ func TestBasic(t *testing.T) {
 		err = engine.AddOrder(o2)
 		require.NoError(t, err)
 	})
-
 }
 
-// This function is helper to define base bids and asks (not recommended to modify)
+// This function is helper to define base bids and asks (not recommended to modify).
 func setupMarketState(t *testing.T, engine *matching.Engine, symbolID uint32) {
 	_, err := engine.AddOrderBook(matching.NewSymbol(symbolID, ""), matching.NewUint(0), matching.StopPriceModeConfig{Market: true, Mark: true, Index: true})
 	require.NoError(t, err)

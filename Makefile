@@ -7,7 +7,7 @@ test100:
 race:
 	go test -v -race -count=1 ./...
 
-gen: 
+gen:
 	go generate ./...
 
 .PHONY: cover
@@ -24,3 +24,6 @@ fuzz-chain:
 
 test-mem:
 	cd matching/tests && go test -run TestAllocatorCollisions
+
+vuln:
+	GOMEMLIMIT=1GiB govulncheck ./...

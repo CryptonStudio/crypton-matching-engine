@@ -284,7 +284,7 @@ func TestMove(t *testing.T) {
 	checkListPointers(t, l, []*Element[any]{e1, e3, e2, e4})
 }
 
-// Test PushFront, PushBack, PushFrontList, PushBackList with uninitialized List
+// Test PushFront, PushBack, PushFrontList, PushBackList with uninitialized List.
 func TestZeroList(t *testing.T) {
 	var l1 = new(List[any])
 	l1.PushFront(1)

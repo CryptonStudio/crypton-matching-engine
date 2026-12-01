@@ -40,9 +40,7 @@ func (p *Processor) Process(reader io.Reader) (err error) {
 }
 
 func (p *Processor) ProcessChunk(chunk []byte) (err error) {
-
 	for offset, size := 0, len(chunk); offset < size; {
-
 		if p.msgLength == 0 {
 			remaining := size - offset
 
@@ -293,7 +291,7 @@ func (p *Processor) initialize() error {
 		p.handler.OnUnknownMessage(msg)
 		return nil
 	}
-	for i := 0; i < 256; i++ {
+	for i := range 256 {
 		if p.unmarshalFuncs[i] == nil {
 			p.unmarshalFuncs[i] = unknownUnmarshalFunc
 		}

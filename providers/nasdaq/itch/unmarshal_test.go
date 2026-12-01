@@ -8,7 +8,7 @@ func BenchmarkUnmarshalMessages(b *testing.B) {
 	data := [64]byte{}
 	b.ReportAllocs()
 	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+	for range b.N {
 		unmarshalSystemEventMessage(data[:12])
 		unmarshalStockDirectoryMessage(data[:39])
 		unmarshalStockTradingActionMessage(data[:25])

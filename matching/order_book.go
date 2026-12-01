@@ -4,9 +4,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/tidwall/hashmap"
-
 	"github.com/cryptonstudio/crypton-matching-engine/types/avl"
+	"github.com/tidwall/hashmap"
 )
 
 // Order book is used to store buy and sell orders in a price level order.
@@ -268,7 +267,7 @@ func (ob *OrderBook) setIndexPrice(price Uint) {
 	ob.indexPrice = price
 }
 
-// TODO: check later trailing prices
+// TODO: check later trailing prices.
 func (ob *OrderBook) GetMarketTrailingStopPriceBid() Uint {
 	lastPrice, topPrice := ob.lastBidPrice, NewZeroUint()
 	if top := ob.TopBid(); top != nil {
@@ -504,7 +503,7 @@ func (ob *OrderBook) treeForOrder(order *Order) *avl.Tree[Uint, *PriceLevelL3] {
 	return nil
 }
 
-// Debugging printer
+// Debugging printer.
 func (ob *OrderBook) Debug() {
 	fmt.Printf("\n\nDebugging: order book state\n\n")
 	fmt.Printf("Market price: %s\n", ob.marketPrice.ToFloatString())

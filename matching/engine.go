@@ -35,7 +35,6 @@ func (e *Engine) Start() {}
 // Stop stops the matching engine.
 // It releases all internally used order books and cleans whole order book state.
 func (e *Engine) Stop(forced bool) {
-
 	// Close all order book tasks channels
 	for i, c := 0, len(e.orderBooks); i < c; i++ {
 		if e.orderBooks[i] != nil {
@@ -155,7 +154,6 @@ func (e *Engine) AddOrderBook(symbol Symbol, marketPrice Uint, spModesConfig Sto
 
 // DeleteOrderBook deletes order book from the engine.
 func (e *Engine) DeleteOrderBook(id uint32) (orderBook *OrderBook, err error) {
-
 	// Ensure order book exists
 	if int(id) >= len(e.orderBooks) || e.orderBooks[id] == nil {
 		err = ErrOrderBookNotFound
@@ -307,7 +305,6 @@ func (e *Engine) AddOrder(order Order) error {
 // First order should be stop-limit order and second one should be limit order.
 // NOTE: lock all amount in limit order.
 func (e *Engine) AddOrdersPair(stopLimitOrder Order, limitOrder Order) error {
-
 	// Get the valid order book for the order
 	ob := e.OrderBook(stopLimitOrder.symbolID)
 	if ob == nil {
@@ -589,7 +586,6 @@ func (e *Engine) ReduceOrder(symbolID uint32, orderID uint64, quantity Uint) err
 	}
 
 	task := func(ob *OrderBook) error {
-
 		// Get the order by given id
 		order := ob.Order(orderID)
 		if order == nil {
@@ -605,7 +601,6 @@ func (e *Engine) ReduceOrder(symbolID uint32, orderID uint64, quantity Uint) err
 
 // ModifyOrder modifies the order with the given new price and quantity.
 func (e *Engine) ModifyOrder(symbolID uint32, orderID uint64, newPrice Uint, newQuantity Uint) error {
-
 	// Get the valid order book for the order
 	ob := e.OrderBook(symbolID)
 	if ob == nil {
@@ -613,7 +608,6 @@ func (e *Engine) ModifyOrder(symbolID uint32, orderID uint64, newPrice Uint, new
 	}
 
 	task := func(ob *OrderBook) error {
-
 		// Get the order by given id
 		order := ob.Order(orderID)
 		if order == nil {
@@ -629,7 +623,6 @@ func (e *Engine) ModifyOrder(symbolID uint32, orderID uint64, newPrice Uint, new
 
 // MitigateOrder mitigates the order with the given new price and quantity.
 func (e *Engine) MitigateOrder(symbolID uint32, orderID uint64, newPrice Uint, newQuantity Uint, additionalAmountToLock Uint) error {
-
 	// Get the valid order book for the order
 	ob := e.OrderBook(symbolID)
 	if ob == nil {
@@ -637,7 +630,6 @@ func (e *Engine) MitigateOrder(symbolID uint32, orderID uint64, newPrice Uint, n
 	}
 
 	task := func(ob *OrderBook) error {
-
 		// Get the order by given id
 		order := ob.Order(orderID)
 		if order == nil {
@@ -653,7 +645,6 @@ func (e *Engine) MitigateOrder(symbolID uint32, orderID uint64, newPrice Uint, n
 
 // ReplaceOrder replaces the order with a new one.
 func (e *Engine) ReplaceOrder(symbolID uint32, orderID uint64, newID uint64, newPrice Uint, newQuantity Uint) error {
-
 	// Get the valid order book for the order
 	ob := e.OrderBook(symbolID)
 	if ob == nil {
@@ -661,7 +652,6 @@ func (e *Engine) ReplaceOrder(symbolID uint32, orderID uint64, newID uint64, new
 	}
 
 	task := func(ob *OrderBook) error {
-
 		// Get the order by given id
 		order := ob.Order(orderID)
 		if order == nil {
@@ -681,7 +671,6 @@ func (e *Engine) ReplaceOrder(symbolID uint32, orderID uint64, newID uint64, new
 
 // DeleteOrder deletes the order from the engine.
 func (e *Engine) DeleteOrder(symbolID uint32, orderID uint64) error {
-
 	// Get the valid order book for the order
 	ob := e.OrderBook(symbolID)
 	if ob == nil {
@@ -769,12 +758,9 @@ func (e *Engine) ExecuteOrder(symbolID uint32, orderID uint64, quantity Uint) er
 
 		// Update the order or delete the empty order
 		if !order.IsExecuted() {
-
 			// Call the corresponding handler
 			e.handler.OnUpdateOrder(ob, order)
-
 		} else {
-
 			// Call the corresponding handler
 			e.handler.OnDeleteOrder(ob, order)
 
@@ -812,7 +798,6 @@ func (e *Engine) ExecuteOrderByPrice(symbolID uint32, orderID uint64, price Uint
 	}
 
 	task := func(ob *OrderBook) (err error) {
-
 		// Get the order by given id
 		order := ob.Order(orderID)
 		if order == nil {
@@ -859,12 +844,9 @@ func (e *Engine) ExecuteOrderByPrice(symbolID uint32, orderID uint64, price Uint
 
 		// Update the order or delete the empty order
 		if !order.IsExecuted() {
-
 			// Call the corresponding handler
 			e.handler.OnUpdateOrder(ob, order)
-
 		} else {
-
 			// Call the corresponding handler
 			e.handler.OnDeleteOrder(ob, order)
 
@@ -910,6 +892,40 @@ func (e *Engine) Match() {
 	for i, c := 0, len(e.orderBooks); i < c; i++ {
 		if e.orderBooks[i] != nil {
 			e.performOrderBookTask(e.orderBooks[i], task)
+		}
+	}
+}
+
+// WaitCompletion blocks until all tasks scheduled before the call are complete for all order books.
+// Like AddOrderBook and Stop, it must be called from the control goroutine.
+// Tasks scheduled during or after the call are not awaited.
+func (e *Engine) WaitCompletion() {
+	if !e.multithread {
+		return
+	}
+
+	// Tasks of one order book run in FIFO order, so the marker task is done after all earlier ones.
+	type marker struct {
+		ob   *OrderBook
+		done chan struct{}
+	}
+	markers := make([]marker, 0, e.orderBooksCount)
+	for _, ob := range e.orderBooks {
+		if ob == nil {
+			continue
+		}
+		done := make(chan struct{})
+		ob.chanTasks <- func(*OrderBook) error {
+			close(done)
+			return nil
+		}
+		markers = append(markers, marker{ob: ob, done: done})
+	}
+
+	for _, m := range markers {
+		select {
+		case <-m.done:
+		case <-m.ob.chanForcedStop: // worker exited, queued tasks will never run
 		}
 	}
 }

@@ -14,7 +14,6 @@ const filePath = "./.stash/itch/01302019.NASDAQ_ITCH50"
 var _ itch.Handler = &ITCH{}
 
 func main() {
-
 	// Create ITCH data processor
 	itchHandler := &ITCH{}
 	processor, err := itch.NewProcessor(itchHandler)
@@ -34,7 +33,7 @@ func main() {
 	}
 	timeElapsed := time.Since(timeStart)
 	msgCountTotal := 0
-	for i := 0; i < 256; i++ {
+	for i := range 256 {
 		msgCount := itchHandler.messages[i]
 		msgCountTotal += msgCount
 		if msgCount > 0 {

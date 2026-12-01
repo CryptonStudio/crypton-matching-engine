@@ -161,7 +161,7 @@ func (o *Order) IsSell() bool {
 	return o.side == OrderSideSell
 }
 
-// IsVirtualOB shows if the order uses virtual order book
+// IsVirtualOB shows if the order uses virtual order book.
 func (o *Order) IsVirtualOB() bool {
 	switch o.orderType {
 	case OrderTypeStop, OrderTypeStopLimit, OrderTypeTrailingStop, OrderTypeTrailingStopLimit:
@@ -305,7 +305,7 @@ func (o *Order) AddExecutedQuoteQuantity(v Uint) {
 // It covers cases
 // - when restQuantity is zero
 // - when restQuoteQuantity (marketQuoteMode)
-// - when check after deleting (cleaned order)
+// - when check after deleting (cleaned order).
 func (o *Order) IsExecuted() bool {
 	if o.marketQuoteMode {
 		return o.restQuoteQuantity.IsZero()
@@ -327,7 +327,7 @@ func (o *Order) HiddenQuantity() Uint {
 	return Uint{}
 }
 
-// Linked order in OCO order pair (used for OCO orders only)
+// Linked order in OCO order pair (used for OCO orders only).
 func (o *Order) LinkedOrderID() uint64 {
 	return o.linkedOrderID
 }
@@ -481,7 +481,7 @@ func (o *Order) CheckLocked() error {
 	return nil
 }
 
-// CheckLockedOCO calculates and validates available for OCO orders pair
+// CheckLockedOCO calculates and validates available for OCO orders pair.
 func CheckLockedOCO(stopLimit *Order, limit *Order) error {
 	if !stopLimit.available.IsZero() {
 		return ErrOCOStopLimitNotZeroLocked
@@ -500,7 +500,7 @@ func CheckLockedOCO(stopLimit *Order, limit *Order) error {
 	return nil
 }
 
-// CheckLockedTPSL calculates and validates available for TP/SL orders pair
+// CheckLockedTPSL calculates and validates available for TP/SL orders pair.
 func CheckLockedTPSL(tp *Order, sl *Order) error {
 	if !sl.available.IsZero() {
 		return ErrSLNotZeroLocked
@@ -520,7 +520,7 @@ func CheckLockedTPSL(tp *Order, sl *Order) error {
 }
 
 // CheckLockedTPSL calculates and validates available for market TP/SL orders pair.
-// Only in quote mode
+// Only in quote mode.
 func CheckLockedTPSLMarket(tp *Order, sl *Order) error {
 	if !sl.available.IsZero() {
 		return ErrSLNotZeroLocked
@@ -559,7 +559,7 @@ func (o *Order) PartiallyExecuted() bool {
 
 ////////////////////////////////////////////////////////////////
 
-// Clean cleans the order, use before put order to the pool
+// Clean cleans the order, use before put order to the pool.
 func (o *Order) Clean() {
 	o.id = 0
 	o.symbolID = 0
@@ -587,7 +587,7 @@ func (o *Order) Clean() {
 	o.orderQueued = nil
 }
 
-// Debugging printer
+// Debugging printer.
 func (o *Order) Debug() {
 	fmt.Printf(
 		"Order id=%d type=%s side=%s tif=%s price=%s qty=%s quoteQty=%s restQty=%s availQty=%s execQty=%s execQuoteQty=%s executed=%t priceLevel=%p\n",

@@ -444,7 +444,6 @@ func (e *Engine) modifyOrder(ob *OrderBook, order *Order, newPrice Uint, newQuan
 
 	// Update the order
 	if !order.IsExecuted() {
-
 		// Call the corresponding handler
 		e.handler.OnUpdateOrder(ob, order)
 
@@ -467,7 +466,6 @@ func (e *Engine) modifyOrder(ob *OrderBook, order *Order, newPrice Uint, newQuan
 				e.handleUpdatePriceLevel(ob, priceLevelUpdate)
 			}
 		}
-
 	}
 
 	// Delete the empty order
@@ -545,7 +543,6 @@ func (e *Engine) replaceOrder(ob *OrderBook, order *Order, newID uint64, newPric
 		if order.IsLimit() {
 			e.handleUpdatePriceLevel(ob, priceLevelUpdate)
 		}
-
 	} else {
 		// Call the corresponding handler
 		e.handler.OnDeleteOrder(ob, order)
@@ -602,7 +599,7 @@ func (e *Engine) deleteOrder(ob *OrderBook, order *Order, recursive bool) error 
 	return nil
 }
 
-// Checks linked OCO order and deletes if it exists
+// Checks linked OCO order and deletes if it exists.
 func (e *Engine) deleteLinkedOrder(ob *OrderBook, order *Order, recursive bool) error {
 	if order.linkedOrderID == 0 {
 		return nil

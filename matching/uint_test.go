@@ -212,19 +212,19 @@ func TestUintQuoRem(t *testing.T) {
 }
 
 func BenchmarkRemoveTrailingZeros(b *testing.B) {
-	for i := 0; i < b.N; i++ {
+	for range b.N {
 		_ = removeTrailingZerosFromFloatStr("123.00100")
 	}
 }
 
 func BenchmarkTakeParts(b *testing.B) {
-	for i := 0; i < b.N; i++ {
+	for range b.N {
 		_, _ = takePartsFromFloat("123.00100")
 	}
 }
 
 func BenchmarkNewUintFromFloatString(b *testing.B) {
-	for i := 0; i < b.N; i++ {
+	for range b.N {
 		_, _ = NewUintFromFloatString("123.00100")
 	}
 }

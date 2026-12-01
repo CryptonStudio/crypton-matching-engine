@@ -3,11 +3,10 @@ package matching_test
 import (
 	"testing"
 
-	"github.com/golang/mock/gomock"
-	"github.com/stretchr/testify/require"
-
 	matching "github.com/cryptonstudio/crypton-matching-engine/matching"
 	mockmatching "github.com/cryptonstudio/crypton-matching-engine/matching/mocks"
+	"github.com/golang/mock/gomock"
+	"github.com/stretchr/testify/require"
 )
 
 func TestCalculationRound(t *testing.T) {

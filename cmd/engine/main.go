@@ -19,7 +19,6 @@ var _ itch.Handler = &ITCH{}
 var _ matching.Handler = &Matcher{}
 
 func main() {
-
 	// Create matching engine
 	handler := &Matcher{}
 	engine := matching.NewEngine(handler, multithread)
